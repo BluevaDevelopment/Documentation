@@ -48,32 +48,6 @@
       ]
     },
     {
-      "id": "blue-premium",
-      "title": "Blue Premium",
-      "description": "Authentication plugin for mixed premium and cracked Minecraft networks, with JPremium migration support.",
-      "folder": "Blue Premium",
-      "github_folder": "blue-premium",
-      "tags": ["Authentication", "Premium", "Cracked", "BungeeCord", "Velocity", "Spigot", "Migration", "1.8+"],
-      "pages": [
-        {"title": "Index", "file": "index.md"},
-        {"title": "First Steps", "file": "first-steps.md"},
-        {"title": "Installation", "file": "installation.md"},
-        {"title": "Configuration", "file": "configuration.md"},
-        {"title": "Database", "file": "database.md"},
-        {"title": "Authentication & Security", "file": "authentication-security.md"},
-        {"title": "Backend & Captcha", "file": "backend-captcha.md"},
-        {"title": "Email Recovery & TOTP", "file": "email-totp.md"},
-        {"title": "Multi-Proxy & Floodgate", "file": "multi-proxy-floodgate.md"},
-        {"title": "Messages & Languages", "file": "messages-languages.md"},
-        {"title": "Commands & Permissions", "file": "commands-permissions.md"},
-        {"title": "Placeholders", "file": "placeholders.md"},
-        {"title": "API & Events", "file": "api-events.md"},
-        {"title": "JPremium Migration", "file": "jpremium-migration.md"},
-        {"title": "Runtime Validation", "file": "runtime-validation.md"},
-        {"title": "Common Issues", "file": "common-issues.md"}
-      ]
-    },
-    {
       "id": "blue-translate",
       "title": "Blue Translate",
       "description": "Break the language barrier.",
