@@ -49,5 +49,5 @@ Welcome to the official documentation for **BlueSpoof** - an AI-powered fake pla
 
 ## Support
 
-- Discord: [Blueva Development](https://discord.gg/blueva)
+- Discord: [Blueva Development](https://discord.gg/CRFJ32NdcK)
 - Store: [blueva.net/store](https://blueva.net/store)

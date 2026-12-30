@@ -46,5 +46,5 @@ Minigames are now separate modules. Each module has its own store page with deta
 
 ## Support
 
-- Discord: [Blueva Development](https://discord.gg/blueva)
+- Discord: [Blueva Development](https://discord.gg/CRFJ32NdcK)
 - Issues: [GitHub](https://github.com/BluevaDevelopment/BlueArcade/issues)

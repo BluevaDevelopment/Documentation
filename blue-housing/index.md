@@ -66,5 +66,5 @@ Every player gets one or more empty worlds of their own to build in. There are n
 
 ## Support
 
-- Discord: [Blueva Development](https://discord.gg/blueva)
+- Discord: [Blueva Development](https://discord.gg/CRFJ32NdcK)
 - Store: [blueva.net/store](https://blueva.net/store)

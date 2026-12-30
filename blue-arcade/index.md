@@ -103,5 +103,5 @@ Minigames are separate modules. Each module has its own store page with detailed
 
 ## Support
 
-- Discord: [Blueva Development](https://discord.gg/blueva)
+- Discord: [Blueva Development](https://discord.gg/CRFJ32NdcK)
 - Store: [blueva.net](https://blueva.net)
