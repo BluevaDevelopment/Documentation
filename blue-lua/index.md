@@ -64,5 +64,5 @@ end)
 
 ## Support
 
-- Discord: [Blueva Development](https://discord.gg/blueva)
+- Discord: [Blueva Development](https://discord.gg/CRFJ32NdcK)
 - Source code: [GitHub](https://github.com/BluevaDevelopment/BlueLua)

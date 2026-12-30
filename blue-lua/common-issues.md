@@ -81,4 +81,4 @@ Holograms need Minecraft 1.19.4 or higher, and NPCs do not work on 1.18.2. Playe
 
 ## Still Stuck?
 
-Ask on [Discord](https://discord.gg/blueva). Include your server version, the output of `/bl status`, and that of `/bl errors <name>`.
+Ask on [Discord](https://discord.gg/CRFJ32NdcK). Include your server version, the output of `/bl status`, and that of `/bl errors <name>`.
