@@ -172,6 +172,29 @@
         {"title": "Network Mode", "file": "network.md"},
         {"title": "Performance", "file": "performance.md"}
       ]
+    },
+    {
+      "id": "blue-lua",
+      "title": "BlueLua",
+      "description": "Free and open source Lua scripting for your server. Write, reload, play. No restarts.",
+      "folder": "BlueLua",
+      "github_folder": "blue-lua",
+      "tags": ["Scripting", "Lua", "Free", "Open Source", "Spigot", "Paper", "Folia", "1.18.2-26.4.1"],
+      "pages": [
+        {"title": "Index", "file": "index.md"},
+        {"title": "First Steps", "file": "first-steps.md"},
+        {"title": "Scripts & Projects", "file": "scripts-projects.md"},
+        {"title": "Events", "file": "events.md"},
+        {"title": "Custom Commands", "file": "custom-commands.md"},
+        {"title": "Tasks & Waiting", "file": "tasks.md"},
+        {"title": "Storage & Data", "file": "storage.md"},
+        {"title": "Menus & Interface", "file": "interface.md"},
+        {"title": "Integrations", "file": "integrations.md"},
+        {"title": "Lua API", "file": "lua-api.md"},
+        {"title": "Commands & Permissions", "file": "commands-permissions.md"},
+        {"title": "Configuration", "file": "configuration.md"},
+        {"title": "Common Issues", "file": "common-issues.md"}
+      ]
     }
   ]
 }
