@@ -1,6 +1,6 @@
 # Creating Arenas
 
-This guide covers arena creation and configuration in detail. Blue Arcade uses **dynamic arenas by default**, and this documentation focuses on the modern dynamic workflow. 3.6.0 also adds an experimental [virtual arena](virtual-arenas.md) type. Static arenas are legacy: since 3.6.0 they can no longer be edited or cloned, and they will stop working in **3.7.0**. Migrate them with `/baa arena migrate [id] dynamic` from the console.
+This guide covers arena creation and configuration in detail. Blue Arcade uses **dynamic arenas by default**, and this documentation focuses on the modern dynamic workflow. 3.6.0 also adds an experimental [virtual arena](virtual-arenas.md) type. Static arenas were removed in 3.7.0 and are [converted to dynamic automatically](dynamic-arenas.md#static-arenas-from-older-versions).
 
 ## Before You Start
 
@@ -48,17 +48,9 @@ This guide shows the new syntax. One difference to remember: in the new syntax `
 ### Virtual Arena (Experimental)
 
 - Matches are rendered on the client with packets: no world is loaded per match.
-- Requires a compatible **Paper** server and **universal modules** for every minigame.
+- Requires a compatible **Paper** server (not available on Folia) and **universal modules** for every minigame.
 - Convertible to and from dynamic with `/baa arena migrate [id] <dynamic|virtual>`.
 - Performance is still being improved; **dynamic arenas remain the recommendation**. See [Virtual Arenas](virtual-arenas.md).
-
-### Static Arena (Legacy, Read-Only)
-
-- Uses a persistent world you built or imported yourself.
-- Only the configured game region is restored between matches using block snapshots.
-- **New static arenas can no longer be created since 3.5.0.**
-- **Since 3.6.0 they cannot be edited or cloned either**: every setup command on a static arena is rejected until you migrate it to dynamic. Existing matches still work.
-- **Support ends in 3.7.0.** Migrate them from the console with `/baa arena migrate [id] dynamic`.
 
 ## Arena Modes
 
@@ -90,7 +82,7 @@ This guide shows the new syntax. One difference to remember: in the new syntax `
 /baa arena create 3 party virtual
 ```
 
-Without a type the arena is **dynamic**. The type can only be `dynamic` or `virtual`; static arenas can no longer be created. (Classic form: `/baa create [id] <standalone|party> [dynamic|virtual]`.)
+Without a type the arena is **dynamic**. The type can only be `dynamic` or `virtual`. (Classic form: `/baa create [id] <standalone|party> [dynamic|virtual]`.)
 
 **Tips:**
 - Use sequential numbers (1, 2, 3...).
@@ -217,7 +209,7 @@ To reopen a dynamic arena or minigame template:
 /baa game edit [minigame]   # Reopens the minigame template (with the arena selected)
 ```
 
-Make your changes, then save (`/baa arena save`, `/baa game save`) or re-enable the game or arena to save the updated ZIP. Static arenas cannot be edited; migrate them to dynamic first.
+Make your changes, then save (`/baa arena save`, `/baa game save`) or re-enable the game or arena to save the updated ZIP.
 
 ## Arena States
 

@@ -18,7 +18,9 @@ Blue Arcade is a **generic minigame API and runtime**, not a fixed collection of
 - **Modular Minigames**: Bed Wars, Build Battle, Guess The Build, Speed Builders, SkyWars, Battle Royale, and many more.
 - **AdvancedSlimePaper Support**: dynamic runtime worlds can load through ASP when it is installed.
 - **Replay System**: matches are recorded automatically and can be rewatched afterwards, with no work needed from the modules.
-- **Universal Modules**: experimental sandboxed module format that runs the same file on every platform.
+- **Universal Modules**: sandboxed module format that runs the same file on every platform and asks for your approval before running commands or accessing the internet.
+- **Folia Support**: runs on Folia 26.1 or newer.
+- **Languages**: one file per language, with the server name, colors and prefix shared in `global.yml`.
 - **Spectator Mode**, fixed game order, disabled voting, per-module reward overrides, adaptive namespaced sounds, and more.
 
 ## Documentation Sections
@@ -26,8 +28,9 @@ Blue Arcade is a **generic minigame API and runtime**, not a fixed collection of
 ### Getting Started
 - [First Steps](first-steps.md): installation, requirements, and initial setup
 - [Creating Arenas](arenas.md): dynamic arena creation, templates, and configuration
-- [Why Dynamic Arenas](dynamic-arenas.md): why Blue Arcade is moving away from static arenas
+- [Why Dynamic Arenas](dynamic-arenas.md): how dynamic arenas work, and what happens to static arenas when updating
 - [Virtual Arenas](virtual-arenas.md): the experimental packet-rendered arena type
+- [Languages & Global Values](languages.md): texts, server name, colors and prefix
 
 ### Systems
 - [Party System](party-system.md): party creation and management
@@ -43,8 +46,8 @@ Blue Arcade is a **generic minigame API and runtime**, not a fixed collection of
 - [Placeholders](placeholders.md): PlaceholderAPI integration
 
 ### For Developers
-- [Creating a Module](developers.md): guide to creating custom minigame modules
-- [Universal Modules](universal-modules.md): the new module format and why Blue Arcade is moving to it
+- [Universal Modules](universal-modules.md): the module format, its permissions and how to create one
+- [Creating a Legacy Module](developers.md): the deprecated Java `.jar` format
 
 ---
 
@@ -89,7 +92,7 @@ Minigames are separate modules. Each module has its own store page with detailed
 
 ## Requirements
 
-- **Server**: Spigot 1.18 or any fork (Paper, Purpur, Folia, etc.)
+- **Server**: Spigot 1.18 or any fork (Paper, Purpur, etc.). Folia requires 26.1 or newer
 - **Java**: 17 or higher
 - **RAM**: 2–4 GB minimum depending on player count, arena size, and number of modules
 

@@ -2,7 +2,7 @@
 
 Since 3.6.0, party matches end their rounds and the match itself with a **physical podium ceremony**, ties for the championship are broken with **extra minigames or a reaction challenge**, and tied players **share their place** with equal stars and rewards.
 
-Podiums and tie-breaks work in **dynamic and virtual arenas only**. Static arenas never enter the ceremony flow.
+Podiums and tie-breaks work in both dynamic and virtual arenas.
 
 ## Physical Podiums
 
@@ -64,7 +64,7 @@ Each arena can override `enabled`, `fixed_camera`, `fireworks` and `winner_effec
 /baa arena podium set <between_games|final> <enabled|fixed_camera|fireworks|winner_effects> <on|off|default>
 ```
 
-`default` removes the override and falls back to `settings.yml`. The arena must be disabled, and static arenas are rejected.
+`default` removes the override and falls back to `settings.yml`. The arena must be disabled.
 
 ## Custom Podium Maps
 
@@ -114,7 +114,7 @@ tie_break:
  max_game_rounds: 5
 ```
 
-Per-arena overrides (arena must be disabled, not static):
+Per-arena overrides (arena must be disabled):
 
 ```
 /baa arena tiebreak games <id...|default>

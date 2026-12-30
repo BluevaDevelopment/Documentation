@@ -124,7 +124,7 @@ Any command whose second argument is a number is treated as classic. Explicit ta
 | `/baa delete [id] (confirm)` | Delete an arena |
 | `/baa enable [id]` | Enable an arena |
 | `/baa disable [id] (confirm)` | Disable an arena |
-| `/baa clone [original_id] [new_id]` | Copy a dynamic arena under a new id (not for static arenas) |
+| `/baa clone [original_id] [new_id]` | Copy an arena under a new id |
 | `/baa list` | List all arenas |
 | `/baa info [id]` | Display arena information |
 | `/baa setmainlobby` | Set main lobby location |
@@ -151,7 +151,7 @@ Select the arena first with `/baa arena select [id]` (selection only) or `/baa a
 | `/baa arena status (auto <on\|off>)` | Setup checklist, optionally self-refreshing |
 | `/baa arena create [id] <standalone\|party> [dynamic\|virtual]` | Create an arena |
 | `/baa arena delete [id] (confirm)` | Delete an arena |
-| `/baa arena migrate [id] [dynamic\|virtual] (confirm)` | Convert static → dynamic or dynamic ↔ virtual (console only) |
+| `/baa arena migrate [id] [dynamic\|virtual] (confirm)` | Convert dynamic ↔ virtual, or retry a static arena that could not be converted on startup (console only) |
 | `/baa arena name [text]` | Set display name |
 | `/baa arena mode <standalone\|party>` | Change arena mode |
 | `/baa arena players <min\|max> [n]` | Set min/max players |
@@ -164,7 +164,7 @@ Select the arena first with `/baa arena select [id]` (selection only) or `/baa a
 
 ### Podium & Tie-Break (Contextual)
 
-See [Podiums & Tie-Breaks](podiums.md) for details. The arena must be selected and disabled; static arenas are rejected.
+See [Podiums & Tie-Breaks](podiums.md) for details. The arena must be selected and disabled.
 
 | Command | Description |
 |---------|-------------|
@@ -193,9 +193,9 @@ Select the game with `/baa game select [minigame]`, or open its template with `/
 | `/baa game spawn <add\|remove\|list\|teleport> (#)` | Manage spawn points |
 | `/baa game time [seconds]` | Set duration in seconds (1–3600) |
 | `/baa game deathblock [material]` | Set death block |
-| `/baa game setup [module command] ...` | Pass arguments to the module's own setup commands |
+| `/baa game [module command] ...` | Run the module's own setup commands, for example `/baa game plot add` |
 
-Module-specific setup commands are provided by each minigame module and also appear in tab completion and the setup scoreboard.
+Module-specific setup commands are provided by each minigame module and also appear in tab completion and the setup scoreboard. Since 3.7.0 they no longer need the `setup` keyword; `/baa game setup [module command]` still works.
 
 ### Classic Setup Syntax
 
@@ -237,10 +237,15 @@ You must be looking at an empty sign block when using these commands.
 |---------|-------------|
 | `/baa module list` | List loaded modules |
 | `/baa module info [module_id]` | Show module details |
-| `/baa module load [file]` | Load a module file, legacy `.jar` or universal `.bamodule` |
+| `/baa module load [module_id]` | Load a module placed in the modules folder, universal `.bamodule` or legacy `.jar` |
 | `/baa module unload [module_id]` | Unload a module |
-| `/baa module reload` | Reload all modules |
+| `/baa module reload [module_id]` | Reload a module |
 | `/baa module delete [module_id] (confirm)` | Delete a module permanently |
+| `/baa module permissions [module_id]` | Show what a module asks for and what is allowed |
+| `/baa module allow [module_id] [permission]` | Allow a permission to a module |
+| `/baa module deny [module_id] [permission]` | Deny a permission to a module |
+
+See [Universal Modules](universal-modules.md#permissions) for the list of permissions.
 
 ### Module Store
 
@@ -276,7 +281,7 @@ You must be looking at an empty sign block when using these commands.
 | `/baa forcestart (id)` | Force start an arena |
 | `/baa forcestop (id)` | Force stop a running arena |
 | `/baa reload <target>` | Reload configuration |
-| `/baa arena migrate [id] [dynamic\|virtual] (confirm)` | Convert static → dynamic or dynamic ↔ virtual (console only; `/baa migrate` is a legacy alias) |
+| `/baa arena migrate [id] [dynamic\|virtual] (confirm)` | Convert dynamic ↔ virtual, or retry a static arena that could not be converted on startup (console only; `/baa migrate` is a legacy alias) |
 | `/baa upgradefiles confirm` | Run data/file upgrade migration |
 
 ### Reload Targets
@@ -288,7 +293,7 @@ You must be looking at an empty sign block when using these commands.
 - `lang` - Language files
 - `menus` - Menu definitions
 - `achievements` - Achievement configurations
-- `global` - Global settings
+- `global` - Server name, colors and prefix (`global.yml`)
 - `signs` - Sign configurations
 - `arenas` - Arena configurations
 - `games` - Game configurations

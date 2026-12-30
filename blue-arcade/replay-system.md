@@ -8,7 +8,7 @@ Recording happens entirely inside Blue Arcade, so **every minigame is recorded w
 
 ## Requirements
 
-Replays only work in **dynamic arenas**. A static arena runs inside a persistent world that may be modified before or after the match, so there is nothing reliable to rebuild the recording on; experimental [virtual arenas](virtual-arenas.md) are not recorded yet. See [Why Dynamic Arenas](dynamic-arenas.md).
+Replays only work in **dynamic arenas**. Experimental [virtual arenas](virtual-arenas.md) are not recorded yet. See [Why Dynamic Arenas](dynamic-arenas.md).
 
 ## Watching a Replay
 

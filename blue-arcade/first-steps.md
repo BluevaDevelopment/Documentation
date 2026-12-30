@@ -15,10 +15,17 @@ Download Blue Arcade from one of the official stores:
 
 Before installing, make sure your server meets these requirements:
 
-- **Spigot** or any fork (Paper, Purpur, Folia, etc.)
+- **Spigot** or any fork (Paper, Purpur, etc.)
 - **Minecraft 1.18** or newer
 - **Java 17** or higher
 - **2–4 GB RAM** minimum (excluding other plugins and players)
+
+### Folia
+
+Folia is supported since 3.7.0 and requires **Folia 26.1 or newer**. On older versions the plugin disables itself without changing anything.
+
+- [Virtual arenas](virtual-arenas.md) are not available on Folia yet and stay disabled there.
+- Static arenas from older versions have to be [converted on Paper first](dynamic-arenas.md#on-folia).
 
 ## Installation
 
@@ -28,7 +35,7 @@ Before installing, make sure your server meets these requirements:
 4. **Start** the server. Required libraries are downloaded automatically on first startup.
 5. **Set the main lobby** with `/baa setmainlobby`.
 
-That is it - the plugin is now installed.
+That is it - the plugin is now installed. To change the server name, colors or texts, see [Languages & Global Values](languages.md).
 
 ## License
 
@@ -76,9 +83,11 @@ Use the built-in module store:
 
 ### Manual Installation
 
-1. Download the module file (`.bamodule`, or legacy `.jar`) from the [Blueva Store](https://blueva.net/store).
+1. Download the module file (`.bamodule`) from the [Blueva Store](https://blueva.net/store).
 2. Place it in `plugins/BlueArcade3/modules/`.
-3. Run `/baa reload all` or restart the server.
+3. Run `/baa module load [module_id]` or restart the server.
+
+Installed modules are updated automatically. See [Universal Modules](universal-modules.md) for updates and permissions.
 
 ## First Arena Setup
 

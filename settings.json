@@ -6,13 +6,14 @@
       "description": "Modular minigame plugin. Create and manage a variety of minigames with ease.",
       "folder": "Blue Arcade 3",
       "github_folder": "blue-arcade",
-      "tags": ["Gameplay", "Minigame", "Fun", "Spigot", "Modular", "1.18-26.2"],
+      "tags": ["Gameplay", "Minigame", "Fun", "Spigot", "Modular", "1.18-26.4"],
       "pages": [
         {"title": "Index", "file": "index.md"},
         {"title": "First Steps", "file": "first-steps.md"},
         {"title": "Creating Arenas", "file": "arenas.md"},
         {"title": "Why Dynamic Arenas", "file": "dynamic-arenas.md"},
         {"title": "Virtual Arenas", "file": "virtual-arenas.md"},
+        {"title": "Languages & Global Values", "file": "languages.md"},
         {"title": "Party System", "file": "party-system.md"},
         {"title": "Podiums & Tie-Breaks", "file": "podiums.md"},
         {"title": "Store", "file": "store.md"},
@@ -22,8 +23,8 @@
         {"title": "Replay System", "file": "replay-system.md"},
         {"title": "Commands & Permissions", "file": "commands-permissions.md"},
         {"title": "Placeholders", "file": "placeholders.md"},
-        {"title": "Creating a Module", "file": "developers.md"},
-        {"title": "Universal Modules", "file": "universal-modules.md"}
+        {"title": "Universal Modules", "file": "universal-modules.md"},
+        {"title": "Creating a Legacy Module", "file": "developers.md"}
       ]
     },
     {

@@ -7,6 +7,7 @@ Virtual arenas are a new **experimental** arena type added in 3.6.0. Instead of 
 ## Requirements
 
 - **Paper** with Mojang mappings (tested on 1.21.5). Spigot and non-Mojang-mapped servers are not supported; the plugin refuses to start virtual matches there.
+- **Not available on Folia** yet. Virtual arenas stay disabled there.
 - **Universal modules only.** Every minigame configured in a virtual arena must be a universal `.bamodule`. Legacy `.jar` modules are rejected when adding them to the arena. See [Universal Modules](universal-modules.md).
 
 ## How They Work
@@ -46,7 +47,7 @@ Existing dynamic arenas can be converted to virtual, and virtual arenas back to 
 /baa arena migrate [id] virtual confirm
 ```
 
-The confirmation must be run within 30 seconds of the first command. The default target is `dynamic`; static is never a target (a static arena must be migrated to dynamic first, and from there to virtual if wanted).
+The confirmation must be run within 30 seconds of the first command. The default target is `dynamic`.
 
 Before migrating, the arena must be **disabled, empty and stopped**, with no on-demand instances running.
 
@@ -82,4 +83,4 @@ If you test virtual arenas, report anything that behaves differently from a dyna
 
 ## Recommendation
 
-Use **dynamic arenas** for production. They are the default, they support every feature (replays, on-demand instances, legacy and universal modules), and they are the type that receives the most testing. Treat virtual arenas as a preview of where the platform is heading: no per-match world loading at all.
+Use **dynamic arenas** for production. They are the default, they support every feature (replays, on-demand instances, legacy and universal modules, Folia), and they are the type that receives the most testing. Treat virtual arenas as a preview of where the platform is heading: no per-match world loading at all.

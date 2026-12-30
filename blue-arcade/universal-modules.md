@@ -1,21 +1,27 @@
 # Universal Modules
 
-Blue Arcade is moving to a new module format called **universal modules**, distributed as `.bamodule` files. A universal module ships its game logic as sandboxed Lua scripts instead of compiled Java, and the same file runs on every platform Blue Arcade supports.
+**Universal modules** are the module format of Blue Arcade, distributed as `.bamodule` files. A universal module ships its game logic as sandboxed Lua scripts instead of compiled Java, and the same file runs on every platform Blue Arcade supports.
 
-Universal modules require **Blue Arcade 3.5 or higher**. They are **experimental**: they load next to your current modules and can be tested today, but they are not the recommended choice for a production server yet.
-
-## Legacy Modules
-
-The `.jar` modules used until now are called **legacy modules**. Nothing changes for them right now: they keep loading, keep working and keep receiving updates.
+Since **3.7.0**, universal modules are the only format offered by the module store and by automatic updates. The versions published in the store require Blue Arcade 3.7.0 or newer.
 
 | Term | Format | Meaning |
 |------|--------|---------|
 | Universal module | `.bamodule` | Lua source in a sandboxed archive. One file runs on every platform |
-| Legacy module | `.jar` | Compiled Java, one build per platform, full server privileges |
+| Legacy module | `.jar` | Compiled Java, one build per platform, full server privileges. Deprecated |
 
-All 27 official minigames have already been ported to the universal format, each one verified against the behaviour of its legacy version. The universal versions live at [BlueArcade_Modules](https://github.com/BluevaDevelopment/BlueArcade_Modules).
+All 27 official minigames are universal modules. Their source is at [BlueArcade_Modules](https://github.com/BluevaDevelopment/BlueArcade_Modules).
 
-Legacy modules will keep being updated for several version branches, probably until 3.9. Only after that, once the universal versions have proven stable on real servers, will the legacy format be removed. When that happens, Blueva will port third party modules to the universal format **for free**, so no module is left behind.
+## Legacy Modules
+
+The `.jar` modules used before 3.7.0 are called **legacy modules** and are **deprecated**. The ones you have installed keep working, but Blue Arcade no longer downloads or updates them, and their Java API stays at version 3.5 with no new features.
+
+Support for the legacy format will be removed in a later version. When that happens, Blueva will port third party modules to the universal format **for free**, so no module is left behind.
+
+### Updating from 3.6 or Older
+
+With automatic module updates enabled (the default), official `.jar` modules are replaced by their universal version when the server starts. Your arenas, settings and language files are kept, and the old `.jar` is saved in `plugins/BlueArcade3/modules/.previous`.
+
+If both versions of a module are installed, only the universal one is loaded.
 
 ## Why the Change
 
@@ -29,7 +35,7 @@ A universal module is written against a platform neutral API, so it is written o
 
 A legacy module runs as arbitrary Java code with full plugin privileges: filesystem, network, reflection, process execution. There is no technical barrier between a module you install and your server.
 
-A universal module runs inside a Lua sandbox with a curated set of capabilities. It can only do what the API allows, and every capability it needs is declared in its manifest and enforced at runtime. This is also a requirement of the marketplaces we want to distribute through.
+A universal module runs inside a Lua sandbox with a curated set of capabilities. It can only do what the API allows, and sensitive capabilities such as running commands or accessing the internet need [your approval](#permissions). This is also a requirement of the marketplaces we want to distribute through.
 
 ### Anyone can write a minigame
 
@@ -49,17 +55,56 @@ Virtual worlds therefore cannot work with legacy modules. They need modules that
 
 ## Using Universal Modules
 
-Universal modules install and behave like any other module. Put the `.bamodule` file in the modules folder, or use the module commands:
+Install them from the store:
 
 ```text
-/baa module list
-/baa module info [module_id]
-/baa module reload
+/baa module store download [module_id]
 ```
 
-They appear in `/baa module list` next to legacy modules, are added to arenas the same way, and use the same settings, language and achievement files.
+Or put the `.bamodule` file in `plugins/BlueArcade3/modules/` and run `/baa module load [module_id]`. Modules downloaded with the command are verified with a digital signature, and are not installed if they have been modified.
 
-Because they are experimental, run them on a test arena first and report anything that behaves differently from the legacy version.
+### Automatic Updates
+
+Installed modules are checked for updates on startup and every 30 minutes. Configure it in `settings.yml`:
+
+```yaml
+updates:
+  module_updates:
+    enabled: true
+    run_on_startup: true
+    check_interval_minutes: 30
+```
+
+- An update waits until no arena is playing the module.
+- If the new version does not load, the previous one is restored.
+
+## Permissions
+
+A universal module cannot run commands or access the internet unless it asks for it and you approve it. You are asked when you install the module, or when an update needs something new.
+
+| Permission | Allows the module to |
+|------------|----------------------|
+| `commands.console` | Run commands from the console |
+| `commands.player` | Run commands as a player |
+| `network.access` | Access the internet and download files into its own folder |
+| `achievements.commands` | Run the commands you add as rewards in its `achievements.yml` |
+
+Review or change them at any time:
+
+```text
+/baa module permissions [module_id]
+/baa module allow [module_id] [permission]
+/baa module deny [module_id] [permission]
+```
+
+Official modules downloaded from the store are approved automatically. For example, Chairs and Block Party use `network.access` to download their music the first time. To approve them yourself like any other module, change this in `settings.yml`:
+
+```yaml
+modules:
+  trust_official_modules: false
+```
+
+A permission you deny stays denied either way. Credit and XP rewards never need approval.
 
 ## Creating a Universal Module
 
@@ -72,4 +117,19 @@ bacli build
 bacli test
 ```
 
-A module is a folder with a `module.toml` manifest, Lua sources under `src/`, and its settings and language files under `resources/`. Full authoring documentation will follow as the format leaves the experimental stage.
+A module is a folder with a `module.toml` manifest, Lua sources under `src/`, and its settings and language files under `resources/`. Module scripts run on **Lua 5.5**.
+
+### API Version
+
+Universal modules have their own API version, independent from the version of Blue Arcade. It is currently **1.1**. Declare the one your module needs in `module.toml`, along with any permission it uses:
+
+```toml
+id = "my_module"
+name = "My Module"
+type = "MICROGAME"
+api = "^1.1"
+permissions = ["network.access"]
+entry = "src/main.lua"
+```
+
+Only declare the permissions your module really needs, since server owners have to approve them.
