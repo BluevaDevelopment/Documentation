@@ -23,7 +23,7 @@ Main command: `/bluelua` (aliases `bl`, `lua`)
 | `/bl reload [name\|all\|settings]` | `bluelua.command.reload` | Reload one, all, or `settings.yml` |
 | `/bl enable <name>` | `bluelua.command.enable` | Turn on a disabled script |
 | `/bl disable <name>` | `bluelua.command.disable` | Unload it and keep it off, also after a restart |
-| `/bl check [name]` | `bluelua.command.check` | Look for syntax errors without running anything |
+| `/bl check [name]` | `bluelua.command.check` | Look for errors without running anything: syntax, misspelled globals and projects used without declaring them |
 | `/bl errors [name]` | `bluelua.command.errors` | The latest errors |
 | `/bl profile [name]` | `bluelua.command.profile` | What takes the most time |
 | `/bl watch <on\|off>` | `bluelua.command.watch` | Reload scripts as you save them |

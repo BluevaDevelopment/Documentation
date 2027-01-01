@@ -146,7 +146,7 @@ log.info("A diamond costs " .. settings.prices.diamond)
 
 `config.load` reads `settings.yml`, adds the keys that are missing and saves it. In a project the file is in its own folder; in a loose script, in `data/<name>/`.
 
-`config.save(table)` writes it. Both rewrite the file, so comments may be lost when a key is added. To keep them, ship a complete `settings.yml` and call `config.load()` with nothing.
+`config.save(table)` writes it. Both keep the comments and the order of the file.
 
 Run `/bl reload <name>` after editing the file. `watch` only looks at `.lua` files and `project.yml`.
 

@@ -77,6 +77,21 @@ command("mytime", { players_only = true }, function(ctx)
 end)
 ```
 
+Without a player, as in tasks, use `server:placeholder(text)`. It works with those that do not depend on one.
+
+## Other Plugins
+
+```lua
+on("server.ready", function()
+  local luckperms = server:plugin("LuckPerms")
+  if luckperms and luckperms.enabled then
+    log.info("LuckPerms " .. luckperms.version .. " found")
+  end
+end)
+```
+
+`server:plugin(name)` returns `nil` when it is not installed.
+
 ## Custom Items
 
 `item` accepts items from **ItemsAdder**, **Oraxen** and **Nexo**, with the name of the plugin in front:
@@ -168,3 +183,6 @@ end)
 | `"dialogs"` | The server supports dialogs |
 | `"folia"` | The server is Folia |
 | `"event:<name>"` | That event exists on this server |
+| `"attribute:<name>"` | That [attribute](lua-api.md#attributes) exists |
+| `"entity:<type>"` | That entity exists, such as `"entity:mannequin"` |
+| `"plugin:<name>"` | That plugin is installed and enabled |

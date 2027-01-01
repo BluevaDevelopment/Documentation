@@ -194,9 +194,9 @@ local guide = npcs.create(loc(3.5, 65, 0.5, "world"), {
 guide:equip("diamond_sword")
 ```
 
-- **Options**: `name`, `skin` (the name of a player), `look_at_players`, `glow`, `on_click`
+- **Options**: `name`, `skin` (the name of a player, or a table with `value` and `signature`), `look_at_players`, `glow`, `on_click`
 - **Fields**: `name`, `location` and `glow`, all can be changed
-- **Methods**: `on_click(fn)`, `look_at(player)`, `skin(name)`, `equip([item])`, `show(player)`, `hide(player)`, `remove()`
+- **Methods**: `on_click(fn)`, `look_at(player)`, `skin(name_or_table)`, `equip([item])`, `show(player)`, `hide(player)`, `remove()`
 
 `glow` draws an outline around the NPC. It takes the name of a chat color, like `aqua` or `dark_red`, and `npc.glow = nil` turns it off. On Folia the outline is always white.
 

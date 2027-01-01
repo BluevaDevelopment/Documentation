@@ -73,6 +73,8 @@ A player is also an [entity](#entity), so everything from there works too.
 | `location` | location. Changing it teleports them | rw |
 | `velocity` | vector | rw |
 | `compass_target` | location | rw |
+| `time` | 0 to 23999, the hour only they see, or `nil` to follow the world | rw |
+| `skin` | table with `value` and `signature`, or `nil` | |
 | `world` | world | |
 | `inventory` | [player inventory](#inventory) | |
 | `ender_chest` | inventory | |
@@ -94,6 +96,7 @@ A player is also an [entity](#entity), so everything from there works too.
 | `sound(key, [options])` | Play a sound. Options: `volume`, `pitch`, `location` |
 | `stop_sound([key])` | Stop one, or all |
 | `particle(key, location, [options])` | [Particles](#particles) only they see |
+| `replace_blocks([blocks])` | Show them [other blocks](#blocks-only-one-player-sees) |
 | `teleport(location_or_entity)` | Move them. Returns whether it worked |
 | `connect(server)` | Send them to another server of the proxy |
 | `kick([reason])` | Kick |
@@ -108,12 +111,32 @@ A player is also an [entity](#entity), so everything from there works too.
 | `has(item, [amount])` | Whether they have it |
 | `open(inventory_or_menu)`, `close()` | Open or close a window |
 | `has_permission(node)` | Whether they have the permission |
-| `hide(player)`, `show(player)` | Hide another player from them |
+| `hide(player, [options])`, `show(player)` | Hide another player from them. With `listed = true` they stay in the tab list (1.19.3+) |
 | `cooldown(key, duration)` | `true`, or `false` and the seconds left. See [Cooldowns](storage.md#cooldowns) |
 | `placeholder(text)` | Replace [PlaceholderAPI](integrations.md#placeholders) placeholders |
 | `dialog(options)`, `form(options)` | [Dialogs](interface.md#dialogs) and [Bedrock forms](interface.md#bedrock-forms) |
 
 Where an `item` is expected you can pass a key, `player:has("diamond", 5)`, or an item. A key matches any item of that type; an item also has to match in name, enchantments and everything else.
+
+### Blocks Only One Player Sees
+
+```lua
+command("night", { players_only = true }, function(ctx)
+  ctx.player:replace_blocks({ white_concrete = "black_concrete", white_wool = "gray_concrete" })
+  ctx.player.time = 18000
+end)
+
+command("day", { players_only = true }, function(ctx)
+  ctx.player:replace_blocks()
+  ctx.player.time = nil
+end)
+```
+
+Nothing changes in the world, and the other players see it as it is. Each call replaces the previous table, and without one everything goes back to normal. Stairs, doors and the like keep their direction. Air cannot be replaced.
+
+> The server still uses the real block. Choose others with the same shape and hardness, or the player will notice when walking or mining.
+
+The blocks, the `time` and the [attributes](#attributes) of a player go back to normal when the script unloads or they leave.
 
 ## Offline Player
 
@@ -139,6 +162,9 @@ Where an `item` is expected you can pass a key, `player:has("diamond", 5)`, or a
 | `velocity` | vector | rw |
 | `name` | text, or `nil`. For players use `display_name` | rw |
 | `name_visible`, `glowing`, `gravity`, `invulnerable`, `silent`, `persistent` | boolean | rw |
+| `invisible` | boolean. Living entities only, not players | rw |
+| `skin` | of a mannequin. Write the name of a player, or a table with `value` and `signature` | rw |
+| `description` | text under the name of a mannequin, or `nil` for none | rw |
 | `fire_ticks` | ticks on fire | rw |
 | `health`, `max_health` | number. Living entities only | rw |
 | `ai` | boolean. Living entities only | rw |
@@ -157,6 +183,9 @@ Where an `item` is expected you can pass a key, `player:has("diamond", 5)`, or a
 | `effect(key, duration, [options])`, `clear_effects()` | Potion effects |
 | `mount(vehicle)`, `eject()` | Ride something, or drop its passengers |
 | `path_to(location_or_entity, [speed])` | Make a mob walk there. Needs Paper |
+| `attribute(name, [value])` | Read or change an [attribute](#attributes) |
+| `reset_attribute(name)` | Give it back its original value |
+| `display(options)` | What a [display](#displays) shows |
 
 ```lua
 command("guard", { players_only = true }, function(ctx)
@@ -169,6 +198,54 @@ end)
 ```
 
 An entity that dies or unloads stops being `valid`, and using it raises an error. If you keep one, check first.
+
+Mannequins need Minecraft 1.21.9 or higher.
+
+### Attributes
+
+Size, speed, strength and everything else Minecraft keeps as an attribute:
+
+```lua
+command("giant", { players_only = true }, function(ctx)
+  ctx.player:attribute("scale", 3)
+end)
+
+command("normal", { players_only = true }, function(ctx)
+  ctx.player:reset_attribute("scale")
+end)
+```
+
+The names are [those of Minecraft](https://minecraft.wiki/w/Attribute), such as `scale`, `jump_strength` or `movement_speed`. Some do not exist on older versions: `server:supports("attribute:scale")` checks it.
+
+### Displays
+
+`block_display`, `item_display` and `text_display` entities, on Minecraft 1.19.4 and higher:
+
+```lua
+command("sign", { players_only = true }, function(ctx)
+  local at = ctx.player.location:add(0, 2, 0)
+  ctx.player.world:spawn("text_display", at, {
+    display = { text = "<aqua>Welcome", scale = 2, billboard = "center", background = "#80000000" },
+  })
+end)
+```
+
+| Option | Meaning |
+|--------|---------|
+| `block` | Block of a `block_display`, as in `"oak_stairs[facing=east]"` |
+| `item` | Key or item of an `item_display` |
+| `text` | Text of a `text_display` |
+| `background` | Background of the text, as `"#rrggbb"` or `"#aarrggbb"` with transparency |
+| `line_width`, `shadowed`, `see_through` | More options of the text |
+| `scale` | A number, or a vector for each side |
+| `translation`, `rotation` | Vectors. The rotation is in degrees |
+| `brightness` | 0 to 15, or a table with `block` and `sky` |
+| `billboard` | Whether it turns to face players: `fixed`, `vertical`, `horizontal`, `center` |
+| `interpolation` | How long the next changes of size and rotation take |
+| `teleport_duration` | The same when it moves. Minecraft 1.20.2 and higher |
+| `view_range` | From how far away it is seen. 1 is normal |
+
+To change one later, call `entity:display` with only what is different.
 
 ---
 
@@ -200,7 +277,8 @@ An entity that dies or unloads stops being `valid`, and using it raises an error
 | `block(x, y, z)` | The [block](#block) there |
 | `entities([type])` | List of entities |
 | `nearby(location, radius, [type])` | List of entities around |
-| `spawn(type, location)` | Create an entity and return it |
+| `spawn(type, location, [options])` | Create an entity and return it. See [the options](#spawn-options) |
+| `keep_loaded(a, [b])` | Keep the chunks between two locations loaded, up to 1024. Returns an area with `chunks`, how many there are, and `remove()` |
 | `drop(item, location)` | Drop an item and return its entity |
 | `explode(location, power, [options])` | Explosion. Options: `fire` (`false`), `blocks` (`true`) |
 | `lightning(location, [effect_only])` | Lightning, or only its effect |
@@ -211,9 +289,38 @@ An entity that dies or unloads stops being `valid`, and using it raises an error
 | `rule(name, [value])` | Read or change a game rule |
 | `save()` | Save it |
 
+Chunks are released when the script unloads.
+
+### Spawn Options
+
+They apply before anybody sees the entity:
+
+```lua
+on("server.ready", function()
+  local at = loc(0.5, 65, 0.5, "world")
+  at.world:spawn("armor_stand", at, { name = "<gold>Shop", name_visible = true, invisible = true, marker = true })
+end)
+```
+
+- **Fields of the entity**: `name`, `name_visible`, `invisible`, `glowing`, `gravity`, `invulnerable`, `silent`, `persistent`, `ai`, `max_health`, `health`, `fire_ticks`, `velocity`, `skin` and `description`
+- **`attributes`**: a table, such as `{ scale = 2 }`
+- **`display`**: the options of a [display](#displays)
+- **Armor stands only**: `base_plate`, `marker`, `small` and `arms`
+
 ### Particles
 
-`count`, `offset` (a number or a vector), `speed`, `color` (`"#ff8800"`) and `size` for `dust`, `block` for block particles and `item` for item particles.
+Options for all of them: `count`, `offset` (a number or a vector) and `speed`. Some have their own:
+
+| Option | Particles |
+|--------|-----------|
+| `color` (`"#ff8800"`) | `dust`, `dust_color_transition`, `entity_effect`, `trail`, `flash`, `tinted_leaves` |
+| `size` | `dust`, `dust_color_transition` |
+| `to_color` | `dust_color_transition` |
+| `block`, `item` | Those of blocks and items |
+| `target`, `duration` | `trail` and `vibration`: a location or an entity to go to, and how long it takes |
+| `power` | `dragon_breath`, `effect` |
+| `roll` | `sculk_charge` |
+| `delay` | `shriek` |
 
 ```lua
 command("sparkle", { players_only = true }, function(ctx)
@@ -343,13 +450,15 @@ A player's inventory also has `held_slot` (1 to 9), `main_hand`, `off_hand`, `he
 | `server.version`, `server.name` | `"1.21.11"`, `"Paper"` |
 | `server.tps`, `server.mspt` | Performance. Paper only: elsewhere always 20 and 0 |
 | `server.max_players`, `server.motd`, `server.folia` | |
-| `server:run(command)` | Run a command from the console |
+| `server:run(command, [options])` | Run a command from the console. With `silent = true` its output is hidden, except on Spigot |
+| `server:plugin(name)` | Table with `name`, `version` and `enabled`, or `nil` if it is not installed |
+| `server:placeholder(text)` | Replace [placeholders](integrations.md#placeholders) that do not need a player |
 | `server:supports(feature)` | [What is available](integrations.md#checking-what-is-available) |
 | `server:shutdown()` | Stop the server |
 
 > Never build a console command with text written by a player without checking it.
 
-Since Minecraft 1.21, a command run from inside another command takes effect once the first one ends.
+Since Minecraft 1.21, a command run from inside another command takes effect once the first one ends. On Folia, `server:run` inside an event or a command runs a moment later, and always returns `true`.
 
 ## text
 
